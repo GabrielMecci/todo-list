@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Todo List - Organize suas tarefas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header com design moderno -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Todo List</h1>
+                        <p>Transforme seus objetivos em conquistas</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="quick-stat">
+                        <i class="fas fa-tasks"></i>
+                        <span id="headerTotalTasks">0</span>
+                    </div>
+                    <div class="quick-stat">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="headerCompletedTasks">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Seção de entrada com design aprimorado -->
+            <div class="input-section">
+                <div class="input-header">
+                    <h2><i class="fas fa-plus-circle"></i> Nova Tarefa</h2>
+                    <p>Organize seu dia com tarefas bem definidas</p>
+                </div>
+                
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <i class="fas fa-pencil-alt input-icon"></i>
+                        <input type="text" id="taskInput" placeholder="O que você precisa fazer hoje?" maxlength="100">
+                    </div>
+                    <button id="addTask" class="btn btn-primary btn-glow">
+                        <i class="fas fa-plus"></i>
+                        <span>Adicionar</span>
+                    </button>
+                </div>
+                
+                <div class="task-details" id="taskDetails" style="display: none;">
+                    <div class="details-header">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações da Tarefa</span>
+                    </div>
+                    
+                    <div class="details-row">
+                        <div class="input-field">
+                            <label for="taskDescription">
+                                <i class="fas fa-align-left"></i>
+                                Descrição
+                            </label>
+                            <textarea id="taskDescription" placeholder="Adicione detalhes para melhor organização..." maxlength="500" rows="3"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="details-row">
+                        <div class="input-field">
+                            <label for="taskStartDate">
+                                <i class="fas fa-calendar-plus"></i>
+                                Data de Início
+                            </label>
+                            <input type="date" id="taskStartDate" required>
+                        </div>
+                        <div class="input-field">
+                            <label for="taskDueDate">
+                                <i class="fas fa-calendar-check"></i>
+                                Prazo Final
+                            </label>
+                            <input type="date" id="taskDueDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="details-row">
+                        <div class="input-field">
+                            <label for="taskDifficulty">
+                                <i class="fas fa-signal"></i>
+                                Nível de Dificuldade
+                            </label>
+                            <select id="taskDifficulty">
+                                <option value="easy">🟢 Fácil</option>
+                                <option value="medium" selected>🟡 Médio</option>
+                                <option value="hard">🔴 Difícil</option>
+                            </select>
+                        </div>
+                        <div class="input-field">
+                            <label for="taskPriority">
+                                <i class="fas fa-flag"></i>
+                                Prioridade
+                            </label>
+                            <select id="taskPriority">
+                                <option value="low">🔵 Baixa</option>
+                                <option value="medium" selected>🟡 Média</option>
+                                <option value="high">🔴 Alta</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="toggleDetails" class="btn btn-secondary btn-outline">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Adicionar Detalhes</span>
+                </button>
+            </div>
+
+            <!-- Sistema de busca modernizado -->
+            <div class="search-section">
+                <div class="search-container">
+                    <div class="search-header">
+                        <h3><i class="fas fa-search"></i> Buscar Tarefas</h3>
+                    </div>
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="🔍 Digite para buscar tarefas..." maxlength="100">
+                        <button id="clearSearch" class="clear-search-btn" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="search-info" id="searchInfo" style="display: none;">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="searchResultsCount">0</span> tarefa(s) encontrada(s)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtros com design aprimorado -->
+            <div class="advanced-filters">
+                <div class="filters-header">
+                    <h3><i class="fas fa-filter"></i> Filtros Inteligentes</h3>
+                    <button class="btn btn-outline btn-sm" id="clearAllFilters">
+                        <i class="fas fa-broom"></i>
+                        Limpar Filtros
+                    </button>
+                </div>
+                
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>
+                            <i class="fas fa-list-check"></i>
+                            Status
+                        </label>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">
+                                <i class="fas fa-th-large"></i> Todas
+                            </button>
+                            <button class="filter-btn" data-filter="pending">
+                                <i class="fas fa-clock"></i> Pendentes
+                            </button>
+                            <button class="filter-btn" data-filter="completed">
+                                <i class="fas fa-check-circle"></i> Concluídas
+                            </button>
+                            <button class="filter-btn" data-filter="overdue">
+                                <i class="fas fa-exclamation-triangle"></i> Atrasadas
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>
+                            <i class="fas fa-signal"></i>
+                            Dificuldade
+                        </label>
+                        <div class="filter-buttons">
+                            <button class="difficulty-filter-btn active" data-difficulty="all">
+                                <i class="fas fa-th-large"></i> Todas
+                            </button>
+                            <button class="difficulty-filter-btn" data-difficulty="easy">
+                                🟢 Fácil
+                            </button>
+                            <button class="difficulty-filter-btn" data-difficulty="medium">
+                                🟡 Médio
+                            </button>
+                            <button class="difficulty-filter-btn" data-difficulty="hard">
+                                🔴 Difícil
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>
+                            <i class="fas fa-flag"></i>
+                            Prioridade
+                        </label>
+                        <div class="filter-buttons">
+                            <button class="priority-filter-btn active" data-priority="all">
+                                <i class="fas fa-th-large"></i> Todas
+                            </button>
+                            <button class="priority-filter-btn" data-priority="low">
+                                🔵 Baixa
+                            </button>
+                            <button class="priority-filter-btn" data-priority="medium">
+                                🟡 Média
+                            </button>
+                            <button class="priority-filter-btn" data-priority="high">
+                                🔴 Alta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estatísticas com design moderno -->
+            <div class="stats-section">
+                <div class="stats-header">
+                    <h3><i class="fas fa-chart-bar"></i> Resumo do Progresso</h3>
+                </div>
+                <div class="stats">
+                    <div class="stat-item stat-primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="totalTasks">0</span>
+                            <span class="stat-label">Total</span>
+                        </div>
+                    </div>
+                    <div class="stat-item stat-warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="pendingTasks">0</span>
+                            <span class="stat-label">Pendentes</span>
+                        </div>
+                    </div>
+                    <div class="stat-item stat-success">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="completedTasks">0</span>
+                            <span class="stat-label">Concluídas</span>
+                        </div>
+                    </div>
+                    <div class="stat-item stat-danger">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number" id="overdueTasks">0</span>
+                            <span class="stat-label">Atrasadas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Container de tarefas com design melhorado -->
+            <div class="tasks-container">
+                <div class="tasks-header">
+                    <h3><i class="fas fa-list-ul"></i> Suas Tarefas</h3>
+                    <div class="tasks-count">
+                        <span id="tasksCount">0</span> tarefa(s)
+                    </div>
+                </div>
+                <ul id="tasksList" class="tasks-list">
+                    <!-- As tarefas serão inseridas aqui dinamicamente -->
+                </ul>
+            </div>
+
+            <!-- Estados vazios com design aprimorado -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Comece sua jornada!</h3>
+                <p>Adicione sua primeira tarefa e transforme seus objetivos em conquistas reais.</p>
+                <div class="empty-actions">
+                    <button class="btn btn-primary btn-glow" onclick="document.getElementById('taskInput').focus()">
+                        <i class="fas fa-plus"></i>
+                        Criar Primeira Tarefa
+                    </button>
+                </div>
+            </div>
+
+            <div class="no-results-state" id="noResultsState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>Nenhuma tarefa encontrada</h3>
+                <p>Os filtros aplicados não retornaram resultados. Tente ajustar os critérios de busca.</p>
+                <div class="empty-actions">
+                    <button class="btn btn-secondary btn-outline" id="clearAllFilters">
+                        <i class="fas fa-broom"></i>
+                        Limpar Filtros
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer modernizado -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2024 Todo List - Feito com <i class="fas fa-heart"></i> e muita dedicação</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-question-circle"></i>
+                        Ajuda
+                    </a>
+                    <a href="#" class="footer-link">
+                        <i class="fas fa-cog"></i>
+                        Configurações
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal modernizado para visualização detalhada -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fas fa-info-circle"></i>
+                    <h2 id="modalTitle">Detalhes da Tarefa</h2>
+                </div>
+                <button class="modal-close" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="task-info">
+                    <div class="task-main">
+                        <h3 id="modalTaskText"></h3>
+                        <div class="task-meta">
+                            <span class="task-status" id="modalTaskStatus"></span>
+                            <span class="task-date" id="modalTaskDate"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="task-details-modal">
+                        <div class="detail-item">
+                            <label>
+                                <i class="fas fa-align-left"></i>
+                                Descrição
+                            </label>
+                            <p id="modalTaskDescription"></p>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <label>
+                                <i class="fas fa-calendar-alt"></i>
+                                Período
+                            </label>
+                            <div class="period-info">
+                                <span><strong>Início:</strong> <span id="modalTaskStartDate"></span></span>
+                                <span><strong>Prazo:</strong> <span id="modalTaskDueDate"></span></span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <label>
+                                <i class="fas fa-signal"></i>
+                                Dificuldade
+                            </label>
+                            <span class="difficulty-badge" id="modalTaskDifficulty"></span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <label>
+                                <i class="fas fa-flag"></i>
+                                Prioridade
+                            </label>
+                            <span class="priority-badge" id="modalTaskPriority"></span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <label>
+                                <i class="fas fa-calendar-plus"></i>
+                                Criada em
+                            </label>
+                            <span id="modalTaskCreatedAt"></span>
+                        </div>
+                        
+                        <div class="detail-item" id="modalTaskCompletedAt" style="display: none;">
+                            <label>
+                                <i class="fas fa-check-circle"></i>
+                                Concluída em
+                            </label>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary btn-outline" id="editTaskBtn">
+                    <i class="fas fa-edit"></i>
+                    Editar
+                </button>
+                <button class="btn btn-success btn-glow" id="toggleTaskBtn">
+                    <i class="fas fa-check"></i>
+                    Marcar como Concluída
+                </button>
+                <button class="btn btn-danger btn-outline" id="deleteTaskBtn">
+                    <i class="fas fa-trash"></i>
+                    Excluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
